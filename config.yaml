@@ -1,0 +1,49 @@
+models:
+  crack_weights: weights/crack_seg.pt
+  pothole_weights: weights/pothole_seg.pt
+  road_weights: weights/road_deeplabv3.pth
+  device: auto
+  crack_conf: 0.25
+  pothole_conf: 0.25
+  imgsz: 640
+  tile_size: 640
+  tile_overlap: 0.2
+  road_mask: auto
+  depth_backend: auto
+  accuracy: high
+  verify_defects: true
+camera:
+  mode: perspective
+  height_m: 1.5
+  pitch_deg: 50
+  hfov_deg: 65
+crack:
+  severity_mm: [6.0, 19.0]
+  joint_min_width_cm: 1.5
+  joint_max_width_cm: 4.0
+  joint_min_straightness: 0.97
+  joint_max_width_cv: 0.25
+  joint_min_length_cm: 80
+  longitudinal_max_deg: 25
+  transverse_min_deg: 65
+pothole:
+  min_area_cm2: 50
+  max_depth_cm: 30
+  depth_scale: 1.0
+assets:
+  model: auto
+  imgsz: 1280
+  verify: true
+  classes: [signboard, traffic_light, streetlight, guardrail, crosswalk, manhole, speed_bump]
+  every_n_frames: 0
+scene:
+  enabled: true
+  dehaze: auto
+  clip_weather: true
+video:
+  frame_stride: 2
+  confirm_seconds: 1.0
+  max_missed: 3
+  tta: auto
+max_image_mb: 25
+max_video_mb: 500
